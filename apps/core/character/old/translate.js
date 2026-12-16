@@ -1,4 +1,17 @@
+import { lib, game, ui, get, ai, _status } from "noname";
+const gongjunUpgradeInfo = "每回合限一次，你对其他角色/其他角色对你使用牌时，你可令一名目标角色/该牌使用者弃置任意张牌，然后你从牌堆中随机获得其未弃置的花色牌各一张。";
+
 const translates = {
+	two_yudu: "攻郡于毒",
+	two_yudu_prefix: "攻郡",
+	gongjun: "攻郡",
+	gongjun_info: "每回合限一次，你对其他角色使用牌时，你可令一名目标角色弃置任意张牌，然后你从牌堆中随机获得其未弃置的花色牌各一张。",
+	gongjun2: "攻郡",
+	gongjun2_info: "每回合限一次，你对其他角色/其他角色对你使用牌时，你可令一名目标角色/该牌使用者弃置任意张牌，然后你从牌堆中随机获得其未弃置的花色牌各一张。",
+	zhuzhai: "筑寨",
+	zhuzhai_info: `觉醒技，若你因${get.poptip("gongjun")}获得过四种花色的牌，修改${get.poptip("gongjun")}为${get.poptip("gongjun2")}。`,
+	old_pot_dengai: "牢势邓艾",
+	old_pot_dengai_prefix: "牢|势",
 	old_zhangxingcai: "旧张星彩",
 	old_zhangxingcai_prefix: "旧",
 	old_xusheng: "旧徐盛",
@@ -29,8 +42,6 @@ const translates = {
 	old_huatuo_prefix: "OL",
 	old_guanyu: "旧关羽",
 	old_guanyu_prefix: "旧",
-	ol_zhuran: "OL朱然",
-	ol_zhuran_prefix: "OL",
 	old_fuhuanghou: "旧伏寿",
 	old_fuhuanghou_prefix: "旧",
 	old_caochong: "旧曹冲",
@@ -60,11 +71,11 @@ const translates = {
 	old_jijun: "集军",
 	old_jijun_info: "出牌阶段，你可以将任意张手牌置于武将牌上，称为“方”。",
 	old_fangtong: "方统",
-	old_fangtong_info: "锁定技。结束阶段，若你的“方”数目不小于36，则以你的阵营胜利结束本局游戏。",
+	old_fangtong_info: "锁定技，结束阶段，若你的“方”数目不小于36，则以你的阵营胜利结束本局游戏。",
 	old_zuilun: "罪论",
 	old_zuilun_info: "出牌阶段，你可以获得一名其他角色的一张牌（手牌、装备区各一次），然后该角色摸一张牌。",
 	old_fuyin: "父荫",
-	old_fuyin_info: "锁定技。若你的装备区里没有防具牌，你不能成为手牌数不小于你的其他角色使用【杀】、【决斗】或【火攻】的目标。",
+	old_fuyin_info: "锁定技，若你的装备区里没有防具牌，你不能成为手牌数不小于你的其他角色使用【杀】、【决斗】或【火攻】的目标。",
 	oldanxu: "安恤",
 	oldanxu_info: "出牌阶段限一次。你可以选择手牌数不相等的两名其他角色，其中手牌少的角色获得手牌多的角色的一张手牌并展示之，然后若此牌不为黑桃，你摸一张牌。",
 	oldfaen: "法恩",
@@ -155,7 +166,7 @@ const translates = {
 	yao_yaoyi_tag: "invisible",
 	yao_yaoyi_info: "锁定技。①你的起始手牌背置。②每回合每种牌名限一次，你可以将一张背置的牌当作任意基本牌或普通锦囊牌使用或打出。",
 	yao_chenwei: "谶纬",
-	yao_chenwei_info: "转换技。当你使用背置牌时，你可以，阳：令一名角色将你的一张手牌翻面；阴：获得一名其他角色的一张牌并将此牌背置。",
+	yao_chenwei_info: "转换技，当你使用背置牌时，你可以，阳：令一名角色将你的一张手牌翻面；阴：获得一名其他角色的一张牌并将此牌背置。",
 	sy_baosanniang: "手杀牢鲍三娘",
 	sy_baosanniang_prefix: "手杀|牢",
 	fx_baosanniang: "芳许鲍三娘",
@@ -182,6 +193,13 @@ const translates = {
 	ciju_info: "当你受到伤害后，你可令当前回合角色将本回合手牌上限调整为0，然后其使用牌无次数限制直至其使用了不同牌名的牌。",
 	chouyuan: "仇渊",
 	chouyuan_info: "出牌阶段限一次，你可以弃置一名角色至多X张牌（X为正面朝上的身份牌类别数），然后其从弃牌堆中获得等量的【杀】。",
+	yj_y_xunxu: "勘律荀勖",
+	yj_y_xunxu_prefix: "勘律",
+	kanlv: "勘律",
+	kanlv_info: "当你受到伤害后，你可亮出牌堆顶的四张牌和你的手牌，然后你依次执行以下两项：1.将其中四种花色各一张交给一名其他角色；2.你获得其余牌。",
+	kanlv_append: `<span style="font-family: yuanli">当前勘律为设计师本意版本，凑不齐四色直接拿牌</span>`,
+	yjshenwei: "慎微",
+	yjshenwei_info: "当你使用牌后，本回合不能再使用该花色的牌，若此牌指定了其他角色为目标，你受到1点伤害；当你需要使用【桃】时，若此时你没有可使用的牌，你可弃置一种花色的手牌视为使用之，若有角色因此脱离濒死，此技能本轮失效。",
 };
 
 export default translates;

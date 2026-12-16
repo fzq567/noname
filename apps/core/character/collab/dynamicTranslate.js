@@ -1,6 +1,11 @@
 import { lib, game, ui, get, ai, _status } from "noname";
 
 const dynamicTranslates = {
+	xiangxue(player, skill) {
+		const bool1 = player.storage.xiangxue1,
+			bool2 = player.storage.xiangxue2;
+		return `锁定技，你每使用${bool1 ? "一" : "两"}张${bool2 ? "" : "未"}使用过的牌名的牌，获得等量个“惘”标记并摸${bool1 ? "两" : "一"}张牌，然后若“惘”数为：6，交换上文中的两个数字；9，删除上文中的未；12，失去此技能。`;
+	},
 	oldianzan(player) {
 		const targets = player.getStorage("oldianzan").filter(target => target?.isIn());
 		let str = "刘禅";
@@ -55,7 +60,7 @@ const dynamicTranslates = {
 			yang = `<span class='firetext'>${yang}</span>`;
 		}
 		let start = "转换技。①出牌阶段，你可以将性别变更为：",
-			end = "。②当你即将死亡时，你取消之并将性别变更为〖齐心①〗的转换状态，将体力调整至此状态的体力，然后你本局游戏不能发动〖齐心〗。";
+			end = `。②当你即将死亡时，你取消之并将性别变更为〖齐心①〗的转换状态，将体力调整至此状态的体力，然后你本局游戏不能发动此技能。`;
 		return `${start}阳：${yang}；阴：${yin}${end}`;
 	},
 	olshouhun(player) {

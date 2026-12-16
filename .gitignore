@@ -44,6 +44,9 @@ package-lock.json
 .idea/
 .vscode/
 
+# Cloudflare CLI 本地缓存
+.wrangler/
+
 # macOS
 ._*
 .Spotlight-V100
@@ -54,3 +57,6 @@ package-lock.json
 # Windows
 ehthumbs.db
 Thumbs.db
+
+# Skill for private use
+.agents/skills/*-selfuse

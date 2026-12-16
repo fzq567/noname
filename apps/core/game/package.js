@@ -41,6 +41,7 @@ window.noname_package = {
 		extra: "军争",
 		guozhan: "国战",
 		yingbian: "应变篇",
+		jiubian: "九变篇",
 		yongjian: "用间篇",
 		sp: "忠胆英杰",
 		zhulu: "逐鹿天下",
@@ -127,6 +128,7 @@ window.noname_package = {
 		effect_caomaoBJM: "向死存魏",
 		effect_yinzhanBGM: "势魏延饮战",
 		effect_tuishouBGM: "势魏延退守",
+		"music_xiaying.webm": "夏影 (To Atanami)",
 	},
 	font: {
 		xiaozhuan: "方正小篆体",
